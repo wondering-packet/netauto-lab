@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Ansible
+collections/ansible_collections/
+*.retry
+.ansible/
+# Secrets: never commit
+.vault_pass*
+*vault-pass*
+vault-password*
+.env

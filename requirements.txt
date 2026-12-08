@@ -1,0 +1,7 @@
+ansible-core~=2.21.0
+ansible-pylibssh
+pyaoscx
+pynetbox
+netaddr
+yamllint
+ansible-lint
