@@ -5,3 +5,6 @@ pynetbox
 netaddr
 yamllint
 ansible-lint
+pre-commit
+pre-commit-hooks
+detect-secrets

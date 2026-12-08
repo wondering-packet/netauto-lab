@@ -1,0 +1,43 @@
+---
+repos:
+  - repo: local
+    hooks:
+      - id: check-yaml
+        name: check-yaml (syntax only)
+        entry: check-yaml --unsafe
+        language: system
+        types: [yaml]
+      - id: end-of-file-fixer
+        name: end-of-file-fixer
+        entry: end-of-file-fixer
+        language: system
+        types: [text]
+      - id: trailing-whitespace
+        name: trailing-whitespace
+        entry: trailing-whitespace-fixer
+        language: system
+        types: [text]
+      - id: check-added-large-files
+        name: check-added-large-files
+        entry: check-added-large-files
+        language: system
+      - id: detect-private-key
+        name: detect-private-key
+        entry: detect-private-key
+        language: system
+        types: [text]
+      - id: detect-secrets
+        name: detect-secrets
+        entry: detect-secrets-hook --baseline .secrets.baseline
+        language: system
+      - id: yamllint
+        name: yamllint
+        entry: yamllint --strict
+        language: system
+        types: [yaml]
+      - id: ansible-lint
+        name: ansible-lint
+        entry: ansible-lint
+        language: system
+        pass_filenames: false
+        files: \.(ya?ml)$
