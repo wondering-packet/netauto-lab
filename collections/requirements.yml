@@ -1,0 +1,10 @@
+---
+collections:
+  - name: ansible.netcommon
+    version: "8.8.0"
+  - name: ansible.utils
+    version: "6.1.1"
+  - name: cisco.ios
+    version: "11.7.1"
+  - name: arubanetworks.aoscx
+    version: "4.5.2"
