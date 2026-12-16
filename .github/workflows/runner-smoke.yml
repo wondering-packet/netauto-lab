@@ -1,0 +1,43 @@
+---
+name: runner-smoke
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/runner-smoke.yml
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: [self-hosted, netauto-lab]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Who and where am I
+        run: |
+          id
+          hostname
+          python3 --version
+
+      - name: Build the pinned venv
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet --upgrade pip
+          .venv/bin/pip install --quiet -r requirements-lock.txt
+          .venv/bin/ansible --version
+
+      - name: Reach lab management (TCP 22 only)
+        run: |
+          fail=0
+          for ip in 192.168.100.1 192.168.100.2 192.168.100.3 192.168.100.4 \
+                    192.168.101.1 192.168.101.2 192.168.101.3 <BR1-R1-ip> <BR1-R2-ip>; do
+            if timeout 3 bash -c "</dev/tcp/$ip/22" 2>/dev/null; then
+              echo "OK   $ip:22"
+            else
+              echo "FAIL $ip:22"; fail=1
+            fi
+          done
+          exit $fail
