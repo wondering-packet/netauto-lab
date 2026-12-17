@@ -30,6 +30,7 @@ repos:
         name: detect-secrets
         entry: detect-secrets-hook --baseline .secrets.baseline
         language: system
+        exclude: '\.vault\.ya?ml$'
       - id: yamllint
         name: yamllint
         entry: yamllint --strict
@@ -41,3 +42,9 @@ repos:
         language: system
         pass_filenames: false
         files: \.(ya?ml)$
+      - id: vault-files-encrypted
+        name: vault files must be encrypted
+        entry: '^\$ANSIBLE_VAULT;'
+        language: pygrep
+        args: [--negate]
+        files: '\.vault\.ya?ml$'

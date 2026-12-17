@@ -1,0 +1,38 @@
+---
+name: vault-smoke
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/vault-smoke.yml
+      - tests/vault-smoke.vault.yml
+
+permissions:
+  contents: read
+
+jobs:
+  vault:
+    runs-on: [self-hosted, netauto-lab]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Build the pinned venv
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet -r requirements-lock.txt
+
+      - name: Decrypt with the lab vault ID (value never printed)
+        env:
+          VAULT_LAB_PASS: ${{ secrets.ANSIBLE_VAULT_PASSWORD_LAB }}
+        run: |
+          umask 077
+          passfile="$RUNNER_TEMP/vault-lab.pass"
+          trap 'rm -f "$passfile"' EXIT
+          printf '%s' "$VAULT_LAB_PASS" > "$passfile"
+          export ANSIBLE_VAULT_IDENTITY_LIST="lab@$passfile"
+          .venv/bin/ansible localhost -m ansible.builtin.assert \
+            -a "that=\"vault_smoke == 'hello-vault'\"" \
+            -e @tests/vault-smoke.vault.yml

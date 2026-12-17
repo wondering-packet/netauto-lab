@@ -16,3 +16,4 @@ rules:
     check-keys: false
 ignore: |
   collections/ansible_collections/
+  *.vault.yml
